@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Nexus Architect">
+  <defs>
+    <linearGradient id="g" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#f9e0a5"/>
+      <stop offset="0.52" stop-color="#e0b25a"/>
+      <stop offset="1" stop-color="#b9852f"/>
+    </linearGradient>
+    <linearGradient id="i" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#101726"/>
+      <stop offset="1" stop-color="#070a12"/>
+    </linearGradient>
+  </defs>
+  <path d="M32 2.8 57.2 17.4v29.2L32 61.2 6.8 46.6V17.4L32 2.8Z" fill="url(#i)" stroke="url(#g)" stroke-width="2.6"/>
+  <path d="M21 44V20h4.4L40 36.4V20h4V44h-4.2L26.4 27.6V44H21Z" fill="url(#g)"/>
+  <circle cx="32" cy="32" r="3.1" fill="#070a12" stroke="#f6d791" stroke-width="1.6"/>
+</svg>
