@@ -1,0 +1,593 @@
+<!doctype html>
+<html lang="th" data-lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nexus Architect (NEX) — White Paper | ขุดด้วยความรู้บน Polygon</title>
+  <meta name="description" content="ไวท์เปเปอร์ Nexus Architect (NEX): บล็อกเชนขุดด้วยความรู้บน Polygon PoS mainnet — ตอบโจทย์ รับรางวัล NEX หัก 10% เข้า Impact Treasury พร้อม AI ส่วนตัวบนเครื่อง (Digital Twin)">
+  <meta name="theme-color" content="#060910">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Nexus Architect (NEX) — White Paper">
+  <meta property="og:description" content="Knowledge-Mining Blockchain + Personal AI Agent + Impact Treasury บน Polygon PoS mainnet · สัญญา 6 ตัวขึ้นเชนแล้ว">
+  <meta property="og:image" content="assets/logo.svg">
+  <meta name="twitter:card" content="summary">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="aurora" aria-hidden="true"></div>
+  <div id="progress" aria-hidden="true"></div>
+  <a class="skip-link lang-th" href="#overview">ข้ามไปเนื้อหา</a>
+  <a class="skip-link lang-en" href="#overview">Skip to content</a>
+
+  <header class="site-header" id="top">
+    <div class="header-inner">
+      <a class="brand" href="#top" aria-label="Nexus Architect">
+        <img class="brand-mark" src="assets/logo.svg" alt="" width="34" height="34">
+        <span class="brand-text">
+          <span class="brand-name">NEXUS ARCHITECT</span>
+          <span class="brand-sub">White Paper</span>
+        </span>
+      </a>
+      <nav class="top-nav" aria-label="Sections">
+        <a href="#overview"><span class="lang-th">ภาพรวม</span><span class="lang-en">Overview</span></a>
+        <a href="#mining"><span class="lang-th">กลไกการขุด</span><span class="lang-en">Mining</span></a>
+        <a href="#tokenomics"><span class="lang-th">Tokenomics</span><span class="lang-en">Tokenomics</span></a>
+        <a href="#ai"><span class="lang-th">AI</span><span class="lang-en">AI</span></a>
+        <a href="#contracts"><span class="lang-th">สัญญา</span><span class="lang-en">Contracts</span></a>
+        <a href="#roadmap"><span class="lang-th">แผนงาน</span><span class="lang-en">Roadmap</span></a>
+      </nav>
+      <div class="header-actions">
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" id="lang-th" aria-pressed="true">TH</button>
+          <button type="button" id="lang-en" aria-pressed="false">EN</button>
+        </div>
+        <a class="icon-btn" href="https://github.com/pp0910619247-netizen/NexusArchitect32" target="_blank" rel="noopener" aria-label="GitHub repository">
+          <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+        </a>
+        <button type="button" class="icon-btn menu-btn" id="menu-btn" aria-label="Menu" aria-expanded="false">
+          <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M1.5 3.5h13v1.4h-13V3.5Zm0 3.8h13v1.4h-13V7.3Zm0 3.8h13v1.4h-13v-1.4Z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Sections">
+    <a href="#overview">ภาพรวม / Overview</a>
+    <a href="#problem">ปัญหา / Problem</a>
+    <a href="#mining">กลไกการขุด / Mining</a>
+    <a href="#tokenomics">Tokenomics</a>
+    <a href="#architecture">สถาปัตยกรรม / Architecture</a>
+    <a href="#ai">AI</a>
+    <a href="#contracts">สัญญา / Contracts</a>
+    <a href="#roadmap">แผนงาน / Roadmap</a>
+    <a href="#risks">ความเสี่ยง / Risks</a>
+    <a href="#resources">ลิงก์ / Resources</a>
+  </nav>
+
+  <!-- ================= HERO ================= -->
+  <section class="hero">
+    <div>
+      <span class="eyebrow"><span class="pulse-dot" aria-hidden="true"></span>
+        <span class="lang-th">Mainnet Test Edition · ฉบับ 29 ธ.ค. 2026</span>
+        <span class="lang-en">Mainnet Test Edition · Dec 29, 2026</span>
+      </span>
+      <h1>
+        <span class="lang-th">ขุดด้วย<span class="grad">ความรู้</span><br>สร้างคุณค่า ไม่ใช่ความร้อน</span>
+        <span class="lang-en">Mine <span class="grad">Knowledge</span>,<br>Not Heat</span>
+      </h1>
+      <p class="hero-lead">
+        <span class="lang-th">Nexus Architect (NEX) คือบล็อกเชนที่ทุกบล็อกมีโจทย์ความรู้ 1 ข้อ ผู้คนตอบพร้อม AI ส่วนตัวบนเครื่อง (Digital Twin) รางวัลแบ่งตามความแม่นและเร็ว และหัก 10% เข้า Impact Treasury เพื่อประโยชน์สาธารณะก่อนเสมอ</span>
+        <span class="lang-en">Nexus Architect (NEX) is a knowledge-mining blockchain: every block poses one knowledge question. People answer alongside their personal on-device AI (Digital Twin), rewards go to the fastest accurate answerers, and 10% of every block reward is always routed first to a public Impact Treasury.</span>
+      </p>
+      <div class="hero-cta">
+        <a class="btn btn-gold" href="#overview">
+          <span class="lang-th">อ่านไวท์เปเปอร์</span>
+          <span class="lang-en">Read the paper</span>
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M8 2.5v9.5m0 0L4 8m4 4 4-4"/></svg>
+        </a>
+        <a class="btn btn-ghost" href="https://polygonscan.com/address/0xb4758fD9f29B63Ce3371cE961ACfEd48C5d2D7A2" target="_blank" rel="noopener">
+          <span class="lang-th">ดูสัญญาบน Polygonscan</span>
+          <span class="lang-en">View contracts on Polygonscan</span>
+        </a>
+      </div>
+      <div class="hero-meta">
+        <span><svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><circle cx="8" cy="8" r="7" opacity=".35"/><circle cx="8" cy="8" r="3"/></svg> Polygon PoS · Chain ID 137</span>
+        <span><svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 1l2.2 4.6 5 .7-3.6 3.5.9 5L8 12.4 3.5 14.8l.9-5L.8 6.3l5-.7L8 1Z"/></svg> v1.1 · Mainnet Test</span>
+        <span><svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M2 2h9l3 3v9H2V2Zm2 2v2h7V4H4Zm0 4v1.5h8V8H4Zm0 3v1.5h8V11H4Z"/></svg> TH / EN</span>
+      </div>
+    </div>
+
+    <aside class="snapshot reveal" aria-label="Network snapshot">
+      <div class="snapshot-inner">
+        <div class="snapshot-head">
+          <span class="snapshot-title"><span class="lang-th">สถานะเครือข่าย</span><span class="lang-en">Network snapshot</span></span>
+          <span class="status-chip test"><span class="pulse-dot" aria-hidden="true"></span>
+            <span class="lang-th">รอบทดสอบ</span><span class="lang-en">Test round</span>
+          </span>
+        </div>
+        <div class="snapshot-chain">
+          <div class="chain-glyph" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 2.5 20.5 7v10L12 21.5 3.5 17V7L12 2.5Z"/><path d="M12 7v10M7.5 9.5l9 5M16.5 9.5l-9 5" opacity=".7"/></svg>
+          </div>
+          <div>
+            <div class="chain-name">Polygon PoS</div>
+            <div class="chain-sub">Mainnet · Chain ID 137</div>
+          </div>
+        </div>
+        <div class="snapshot-row"><span class="k"><span class="lang-th">สัญญาที่ขึ้นเชนแล้ว</span><span class="lang-en">Contracts deployed</span></span><span class="v teal">6 / 6 ✓</span></div>
+        <div class="snapshot-row"><span class="k"><span class="lang-th">รอบขุดทดสอบ</span><span class="lang-en">Test mining round</span></span><span class="v gold"><span class="lang-th">กำลังทดสอบ · บล็อก 5 นาที</span><span class="lang-en">Live test · 5-min blocks</span></span></div>
+        <div class="snapshot-row"><span class="k"><span class="lang-th">Commit บล็อก #1 บนเชน</span><span class="lang-en">Block #1 on-chain commit</span></span><span class="v teal"><span class="lang-th">ยืนยันแล้ว</span><span class="lang-en">Confirmed</span></span></div>
+        <div class="snapshot-row"><span class="k"><span class="lang-th">เพดานยอดออก</span><span class="lang-en">Supply cap</span></span><span class="v">21,000,000 NEX</span></div>
+        <div class="snapshot-row"><span class="k"><span class="lang-th">รางวัลเริ่มต้นต่อบล็อก</span><span class="lang-en">Initial block reward</span></span><span class="v">1,051 NEX</span></div>
+        <div class="snapshot-foot">
+          <span><span class="lang-th">สแนปชอต ณ 29 ธ.ค. 2026 · ไม่ใช่ข้อมูลเรียลไทม์</span><span class="lang-en">Snapshot Dec 29, 2026 · not live data</span></span>
+          <a href="https://polygonscan.com/address/0x74CD6E9a955fD2339F4e746B083a9e7D6845E7a4" target="_blank" rel="noopener">Polygonscan ↗</a>
+        </div>
+      </div>
+    </aside>
+  </section>
+
+  <div class="stats" aria-label="Key figures">
+    <div class="stat reveal"><div class="stat-num">21M</div><div class="stat-label"><span class="lang-th">ยอดออกสูงสุดของ NEX ล็อกในสัญญา</span><span class="lang-en">Hard-capped NEX supply</span></div></div>
+    <div class="stat reveal"><div class="stat-num">10%</div><div class="stat-label"><span class="lang-th">ของทุกบล็อกเข้า Impact Treasury ก่อนเสมอ</span><span class="lang-en">Of every block to Impact Treasury, first</span></div></div>
+    <div class="stat reveal"><div class="stat-num">1,051 <em>NEX</em></div><div class="stat-label"><span class="lang-th">รางวัลบล็อกแรกของ Genesis Era</span><span class="lang-en">First Genesis Era block reward</span></div></div>
+    <div class="stat reveal"><div class="stat-num">6</div><div class="stat-label"><span class="lang-th">สัญญาอัจฉริยะใช้งานจริงบน Polygon mainnet</span><span class="lang-en">Live smart contracts on Polygon mainnet</span></div></div>
+  </div>
+
+  <div class="shell">
+    <!-- ================= TOC ================= -->
+    <div class="toc-wrap">
+      <p class="toc-title"><span class="lang-th">สารบัญ</span><span class="lang-en">Contents</span></p>
+      <nav class="toc" aria-label="Table of contents">
+        <a href="#overview"><span class="n">01</span><span class="lang-th">ภาพรวม</span><span class="lang-en">Overview</span></a>
+        <a href="#problem"><span class="n">02</span><span class="lang-th">ปัญหาที่เลือกแก้</span><span class="lang-en">The problem</span></a>
+        <a href="#mining"><span class="n">03</span><span class="lang-th">กลไกการขุด</span><span class="lang-en">Mining mechanism</span></a>
+        <a href="#tokenomics"><span class="n">04</span><span class="lang-th">Tokenomics</span><span class="lang-en">Tokenomics</span></a>
+        <a href="#architecture"><span class="n">05</span><span class="lang-th">สถาปัตยกรรม</span><span class="lang-en">Architecture</span></a>
+        <a href="#ai"><span class="n">06</span><span class="lang-th">AI บนเครื่องและ AI ภายนอก</span><span class="lang-en">On-device & external AI</span></a>
+        <a href="#contracts"><span class="n">07</span><span class="lang-th">สัญญาบน mainnet</span><span class="lang-en">Mainnet contracts</span></a>
+        <a href="#roadmap"><span class="n">08</span><span class="lang-th">แผนงาน</span><span class="lang-en">Roadmap</span></a>
+        <a href="#risks"><span class="n">09</span><span class="lang-th">ความเสี่ยงและความโปร่งใส</span><span class="lang-en">Risks & transparency</span></a>
+        <a href="#resources"><span class="n">10</span><span class="lang-th">เอกสารและลิงก์</span><span class="lang-en">Resources</span></a>
+      </nav>
+      <div class="toc-card">
+        <strong><span class="lang-th">หลักคิดสำคัญ</span><span class="lang-en">Core principle</span></strong>
+        <span class="lang-th">ตัวเลข tokenomics ล็อกไว้ในโค้ดและสัญญา การเปลี่ยนต้องมี ADR + tests เสมอ และเอกสารนี้ไม่ใช่คำแนะนำการลงทุน</span>
+        <span class="lang-en">Tokenomics figures are locked in code and contracts; any change requires an ADR plus tests. This document is not investment advice.</span>
+      </div>
+    </div>
+
+    <main class="content">
+      <!-- ================= 01 OVERVIEW ================= -->
+      <section class="section" id="overview">
+        <span class="kicker">01 · <span class="lang-th">ภาพรวม</span><span class="lang-en">Overview</span></span>
+        <h2>
+          <span class="lang-th">ระบบเดียว สามหัวใจ: ขุด · AI ส่วนตัว · ทุนสาธารณะ</span>
+          <span class="lang-en">One system, three pillars: mining, personal AI, public goods</span>
+        </h2>
+        <p class="lead">
+          <span class="lang-th">แทนที่จะเผาพลังงานเพื่อแข่งคำนวณ Nexus Architect ใช้พลังของผู้คนในการตอบโจทย์ความรู้ โดยมี AI ส่วนตัวที่รันบนมือถือช่วยคิด ผลคือทุกบล็อกทิ้งไว้ทั้ง "คำถาม + คำตอบที่ตรวจสอบได้ + หลักฐานบนเชน" และทุกบล็อกหักทุนสำหรับสาธารณะไว้ก่อนแบ่งรางวัลเสมอ</span>
+          <span class="lang-en">Instead of burning energy to guess hashes, Nexus Architect channels human insight: every block poses a hard knowledge question, answered by people with their on-device AI. Every block leaves behind a verifiable question, answer, and on-chain proof — and funds public goods before anyone splits the reward.</span>
+        </p>
+        <div class="grid-3">
+          <div class="card pillar reveal">
+            <div class="icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 2 20 6.5v11L12 22 4 17.5v-11L12 2Z"/><path d="M12 7v10M7.5 9.5l9 5M16.5 9.5l-9 5" opacity=".7"/></svg></div>
+            <span class="card-tag">Knowledge Mining</span>
+            <h3><span class="lang-th">ขุด = ตอบโจทย์จริง</span><span class="lang-en">Mining = answering real questions</span></h3>
+            <p><span class="lang-th">ทุกบล็อกมีโจทย์ 1 ข้อ ซ่อนคำตอบด้วย commit/reveal บนเชน ผู้ตอบถูกที่แม่นและเร็วที่สุดได้รางวัลสูงสุด ผู้ร่วมขุดที่ตอบถูกได้ส่วนแบ่ง</span><span class="lang-en">Each block hides its correct answer behind an on-chain commit/reveal. The fastest accurate answerer earns the winner share; other correct answerers share the co-miner pool.</span></p>
+            <div class="pillar-foot"><b>commit → reveal</b> · Polygon PoS</div>
+          </div>
+          <div class="card pillar reveal">
+            <div class="icon blue" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="5" y="7" width="14" height="12" rx="3"/><path d="M12 3v4M9 12h.01M15 12h.01M9.5 15.5h5"/></svg></div>
+            <span class="card-tag blue">Digital Twin</span>
+            <h3><span class="lang-th">AI ส่วนตัวอยู่บนเครื่องคุณ</span><span class="lang-en">A personal AI that lives on your device</span></h3>
+            <p><span class="lang-th">โมเดลภาษาขนาดเล็กรันในแอป (ไฟล์ .agix) ช่วยตอบและจดจำความเป็นคุณ ความจำทั้งหมด (Memory Book) ถูกเก็บบนมือถือเท่านั้น ไม่ sync ขึ้นเซิร์ฟเวอร์เด็ดขาด</span><span class="lang-en">Compact language models (.agix files) run inside the app, helping you answer and remembering what matters to you. All memory stays on your phone — never synced to any server.</span></p>
+            <div class="pillar-foot"><b>.agix on-device</b> · no cloud memory</div>
+          </div>
+          <div class="card pillar reveal">
+            <div class="icon teal" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 21c-4.5-2.5-7.5-5.5-7.5-9.5A4.5 4.5 0 0 1 12 8a4.5 4.5 0 0 1 7.5 3.5c0 4-3 7-7.5 9.5Z"/><path d="M8 12.5h2l1-2 1.5 4 1-2H17" opacity=".8"/></svg></div>
+            <span class="card-tag teal">Impact Treasury</span>
+            <h3><span class="lang-th">หักทุนสาธารณะก่อนเสมอ</span><span class="lang-en">Public funding, always first</span></h3>
+            <p><span class="lang-th">10% ของรางวัลทุกบล็อกเข้า ImpactTreasury ก่อนแบ่งรางวัล ใช้เป็นทุนสำหรับโครงการประโยชน์สาธารณะผ่านระบบ proposal 30 วันบนเชน</span><span class="lang-en">10% of every block reward enters the ImpactTreasury before any payout, funding public-good projects through 30-day on-chain proposals.</span></p>
+            <div class="pillar-foot"><b>10% impact-first</b> · on-chain proposals</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 02 PROBLEM ================= -->
+      <section class="section" id="problem">
+        <span class="kicker">02 · <span class="lang-th">ปัญหาที่เลือกแก้</span><span class="lang-en">The problem</span></span>
+        <h2>
+          <span class="lang-th">ทำไมระบบขุดแบบเดิมถึงเปลืองเปล่า</span>
+          <span class="lang-en">Why legacy mining wastes what it burns</span>
+        </h2>
+        <p class="lead">
+          <span class="lang-th">Proof-of-Work ทั่วไปใช้พลังงานมหาศาลเพื่อแข่งกันเดาตัวเลข งานนั้นไม่เหลืออะไรให้โลกใช้ต่อ Nexus Architect เปลี่ยนงานขุดให้เป็นงานที่มีคุณค่าตั้งแต่แรก</span>
+          <span class="lang-en">Classic proof-of-work spends enormous energy guessing numbers and leaves nothing reusable behind. Nexus Architect makes the mining work itself the valuable output.</span>
+        </p>
+        <div class="problem-list">
+          <div class="problem reveal"><span class="pn">01</span><p><strong><span class="lang-th">พลังงานหมดไปกับการเดา</span><span class="lang-en">Energy burned on guessing</span></strong><span class="lang-th">งานขุดแบบเดิมไม่ทิ้งผลลัพธ์ที่ใช้ซ้ำได้</span><span class="lang-en">Traditional mining work is thrown away the moment a block is found.</span></p></div>
+          <div class="problem reveal"><span class="pn">02</span><p><strong><span class="lang-th">ความรู้ของมนุษย์ไม่ได้รับค่าตอบแทน</span><span class="lang-en">Human knowledge goes unpaid</span></strong><span class="lang-th">AI ถูกเทรนจากงานมนุษย์แต่มนุษย์ไม่ได้อะไรกลับมา</span><span class="lang-en">AI models learn from human-made knowledge while its creators see no return.</span></p></div>
+          <div class="problem reveal"><span class="pn">03</span><p><strong><span class="lang-th">การระดมทุนสาธารณะเป็นเรื่องรอง</span><span class="lang-en">Public goods come last</span></strong><span class="lang-th">งบเพื่อส่วนรวมมักแพ้ทุกลำดับความสำคัญอื่น</span><span class="lang-en">Shared-purpose funding consistently loses to every other budget line.</span></p></div>
+          <div class="problem reveal"><span class="pn">04</span><p><strong><span class="lang-th">จ่ายรางวัลแบบ push แพง</span><span class="lang-en">Push payouts scale badly</span></strong><span class="lang-th">การโอนรางวัลให้ทุกคนทันทีทำให้ gas บวมและ revert ได้ทั้งบล็อก</span><span class="lang-en">Pushing rewards to everyone inflates gas and lets one failing wallet revert a whole block.</span></p></div>
+          <div class="problem reveal"><span class="pn">05</span><p><strong><span class="lang-th">ความจำส่วนตัวถูกดูดขึ้นคลาวด์</span><span class="lang-en">Private memory gets uploaded</span></strong><span class="lang-th">ผู้ใช้ AI จำนวนมากไม่ได้ควบคุมบริบทส่วนตัวของตัวเอง</span><span class="lang-en">Most AI users never control where their personal context goes.</span></p></div>
+          <div class="problem reveal"><span class="pn">→</span><p><strong><span class="lang-th">แนวทาง NEX</span><span class="lang-en">The NEX approach</span></strong><span class="lang-th">ขุดด้วยโจทย์จริง + หัก 10% ก่อน + รางวัลแบบ pull + ความจำอยู่บนเครื่อง</span><span class="lang-en">Mine real questions + take 10% first + pull-based rewards + memory that never leaves the device.</span></p></div>
+        </div>
+      </section>
+
+      <!-- ================= 03 MINING ================= -->
+      <section class="section" id="mining">
+        <span class="kicker">03 · <span class="lang-th">กลไกการขุด</span><span class="lang-en">Mining mechanism</span></span>
+        <h2>
+          <span class="lang-th">จากโจทย์ถึงรางวัล ใน 5 ขั้น</span>
+          <span class="lang-en">From question to payout in five steps</span>
+        </h2>
+        <p class="lead">
+          <span class="lang-th">ความซื่อสัตย์ของบล็อกมาจากการพิสูจน์บนเชน ไม่ใช่ความไว้วางใจ ทุกโจทย์ถูก commit ก่อนเปิดให้ตอบ และคำตอบของผู้ขุดก็ถูก commit เช่นกัน ทำให้เลียนแบบหรือแก้คำตอบทีหลังไม่ได้</span>
+          <span class="lang-en">Block integrity comes from on-chain proof, not trust. Every question is committed before it opens, and every miner's answer is committed too, so answers cannot be copied or rewritten after the fact.</span>
+        </p>
+        <div class="steps">
+          <div class="step reveal"><span class="step-num">1</span><div><h4><span class="lang-th">Commit โจทย์</span><span class="lang-en">Commit the problem</span></h4><p><span class="lang-th">ระบบฝัง hash ของโจทย์+เฉลย ลง NexusMining ก่อนเปิดบล็อก</span><span class="lang-en">The system commits a hash of the question and correct answer on-chain before the block opens.</span></p></div></div>
+          <div class="step reveal"><span class="step-num">2</span><div><h4><span class="lang-th">เปิดตอบ</span><span class="lang-en">Open for answers</span></h4><p><span class="lang-th">ผู้ขุดเห็นโจทย์และส่งคำตอบพร้อม commitment ของตัวเอง</span><span class="lang-en">Miners see the question and submit answers with their own on-chain commitment.</span></p></div></div>
+          <div class="step reveal"><span class="step-num">3</span><div><h4><span class="lang-th">Reveal และตรวจ</span><span class="lang-en">Reveal and verify</span></h4><p><span class="lang-th">เมื่อปิดบล็อก ระบบเปิดเฉลยและตรวจ commitment ทุกใบบนเชน</span><span class="lang-en">At block close, the answer and salts are revealed and every commitment is re-derived on-chain.</span></p></div></div>
+          <div class="step reveal"><span class="step-num">4</span><div><h4><span class="lang-th">ปิดบล็อกและแบ่งรางวัล</span><span class="lang-en">Seal and split</span></h4><p><span class="lang-th">closeBlock หัก 10% เข้า treasury แล้วแบ่งส่วนที่เหลือตามกฎ</span><span class="lang-en">closeBlock routes 10% to the treasury, then splits the rest by the reward rules.</span></p></div></div>
+          <div class="step reveal"><span class="step-num">5</span><div><h4><span class="lang-th">Claim รางวัล</span><span class="lang-en">Claim rewards</span></h4><p><span class="lang-th">รางวัลสะสมเป็นยอด claimable ผู้ขุดกด claim เอง (pull) ประหยัด gas ~44%</span><span class="lang-en">Rewards accrue as claimable balances; miners claim themselves (pull), cutting operator gas by ~44%.</span></p></div></div>
+        </div>
+
+        <div class="formula reveal">
+          <div class="formula-label">Problem commitment</div>
+          <code>keccak256(abi.encode(height, answerPlain, salt))</code>
+        </div>
+        <div class="formula reveal">
+          <div class="formula-label">Miner commitment</div>
+          <code>keccak256(abi.encode(height, msg.sender, answerPlain, minerSalt))</code>
+        </div>
+
+        <div class="callout warn reveal">
+          <span class="callout-icon" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3 22 20H2L12 3Z"/><path d="M12 10v5m0 3h.01"/></svg></span>
+          <p>
+            <span class="lang-th"><strong>รอบทดสอบปัจจุบัน (mainnet test):</strong> บล็อกเร็วทุก 5 นาที และใช้กฎ "ไม่มีคำตอบถูก = บล็อกยังเปิด ไม่สร้างบล็อกถัดไป" เพื่อความเรียบง่ายระหว่างทดสอบ จังหวะและกฎสุดท้ายจะตัดสินใจใหม่ก่อนเปิดรอบจริง สัญญา NexusMining ปัจจุบันไม่มีค่าธรรมเนียมในตัว และกฎ "คำตอบจาก AI ภายนอกได้เฉพาะ pool 60%" เป็นข้อเสนอที่ยังไม่บังคับบนเชน</span>
+            <span class="lang-en"><strong>Current mainnet test round:</strong> blocks run every 5 minutes, and a block with no correct answer simply stays open until someone answers. Cadence and final rules will be re-decided before the production round. The deployed NexusMining contract has no built-in fee, and the "external AI answers only share the 60% pool" rule is a policy proposal not yet enforced on-chain.</span>
+          </p>
+        </div>
+      </section>
+
+      <!-- ================= 04 TOKENOMICS ================= -->
+      <section class="section" id="tokenomics">
+        <span class="kicker">04 · Tokenomics</span>
+        <h2>
+          <span class="lang-th">เศรษฐกิจของ NEX ที่ล็อกในสัญญา</span>
+          <span class="lang-en">NEX economics, locked in contracts</span>
+        </h2>
+        <p class="lead">
+          <span class="lang-th">ทุกตัวเลขด้านล่างถูกล็อกในโค้ด (<span class="mono">packages/shared/src/constants/tokenomics.ts</span>) และในสัญญาที่ deploy แล้ว การเปลี่ยนแปลงใด ๆ ต้องผ่าน ADR + tests ตามกฎโครงการ</span>
+          <span class="lang-en">Every figure below is locked in code (<span class="mono">packages/shared/src/constants/tokenomics.ts</span>) and in the deployed contracts. Any change requires an ADR plus tests under the project rules.</span>
+        </p>
+
+        <div class="split-wrap reveal">
+          <div class="split-head">
+            <h3><span class="lang-th">สัดส่วนยอดออกทั้งหมด</span><span class="lang-en">Total supply allocation</span></h3>
+            <span>21,000,000 NEX · 18 decimals</span>
+          </div>
+          <div class="bar" role="img" aria-label="Mining 50%, public sale 30%, team 20%">
+            <div class="bar-seg gold" style="width:50%">50%</div>
+            <div class="bar-seg op" style="width:30%">30%</div>
+            <div class="bar-seg dim" style="width:20%">20%</div>
+          </div>
+          <div class="legend">
+            <span><i class="dot gold" aria-hidden="true"></i><span class="lang-th">ขุด 50% (Genesis Era ใช้ 2.1M)</span><span class="lang-en">Mining 50% (2.1M in Genesis Era)</span></span>
+            <span><i class="dot op" aria-hidden="true"></i><span class="lang-th">ขายสาธารณะ 30% (50% ล็อก LP · 50% Dev Treasury)</span><span class="lang-en">Public sale 30% (50% LP lock · 50% Dev Treasury)</span></span>
+            <span><i class="dot dim" aria-hidden="true"></i><span class="lang-th">ทีม 20% (13 งวด ไตรมาสเท่ากัน)</span><span class="lang-en">Team 20% (13 equal quarterly unlocks)</span></span>
+          </div>
+        </div>
+
+        <div class="split-wrap reveal">
+          <div class="split-head">
+            <h3><span class="lang-th">ทางเดินของรางวัลในแต่ละบล็อก</span><span class="lang-en">Reward flow per block</span></h3>
+            <span><span class="lang-th">เช่นรางวัลบล็อกแรก 1,051 NEX</span><span class="lang-en">e.g. first block reward 1,051 NEX</span></span>
+          </div>
+          <div class="bar" role="img" aria-label="Treasury 10%, winner 36%, co-miners 54%">
+            <div class="bar-seg teal" style="width:10%">10%</div>
+            <div class="bar-seg gold" style="width:36%">36%</div>
+            <div class="bar-seg blue" style="width:54%">54%</div>
+          </div>
+          <div class="legend">
+            <span><i class="dot teal" aria-hidden="true"></i><span class="lang-th">10% ของรางวัล → ImpactTreasury (หักก่อนเสมอ)</span><span class="lang-en">10% of reward → ImpactTreasury (always first)</span></span>
+            <span><i class="dot gold" aria-hidden="true"></i><span class="lang-th">40% ของที่เหลือ (36% ของทั้งหมด) → ผู้ตอบถูกที่เร็วที่สุด 1 คน</span><span class="lang-en">40% of the rest (36% of total) → the single fastest accurate answerer</span></span>
+            <span><i class="dot blue" aria-hidden="true"></i><span class="lang-th">60% ของที่เหลือ (54% ของทั้งหมด) → pool ผู้ร่วมขุดที่ตอบถูก</span><span class="lang-en">60% of the rest (54% of total) → pool of correct co-miners</span></span>
+          </div>
+        </div>
+
+        <details class="halving reveal">
+          <summary>
+            <span><span class="lang-th">ตาราง halving ตลอด Genesis Era (บล็อก 1–10,000) — จากสัญญาจริง</span><span class="lang-en">Halving table across the Genesis Era (blocks 1–10,000) — straight from the contract</span></span>
+          </summary>
+          <div class="table-scroll">
+            <table>
+              <thead><tr><th>Era</th><th><span class="lang-th">บล็อก</span><span class="lang-en">Blocks</span></th><th>NEX / block</th><th><span class="lang-th">รวมต่อยุค</span><span class="lang-en">Era total</span></th></tr></thead>
+              <tbody>
+                <tr><td><strong>1</strong></td><td>1 – 1,000</td><td>1,051</td><td>1,051,000</td></tr>
+                <tr><td><strong>2</strong></td><td>1,001 – 2,000</td><td>526</td><td>526,000</td></tr>
+                <tr><td><strong>3</strong></td><td>2,001 – 3,000</td><td>263</td><td>263,000</td></tr>
+                <tr><td><strong>4</strong></td><td>3,001 – 4,000</td><td>131</td><td>131,000</td></tr>
+                <tr><td><strong>5</strong></td><td>4,001 – 5,000</td><td>66</td><td>66,000</td></tr>
+                <tr><td><strong>6</strong></td><td>5,001 – 6,000</td><td>33</td><td>33,000</td></tr>
+                <tr><td><strong>7</strong></td><td>6,001 – 7,000</td><td>16</td><td>16,000</td></tr>
+                <tr><td><strong>8</strong></td><td>7,001 – 8,000</td><td>8</td><td>8,000</td></tr>
+                <tr><td><strong>9</strong></td><td>8,001 – 9,000</td><td>4</td><td>4,000</td></tr>
+                <tr><td><strong>10</strong></td><td>9,001 – 10,000</td><td>2</td><td>2,000</td></tr>
+                <tr><td colspan="3"><strong><span class="lang-th">รวมทั้ง Genesis Era</span><span class="lang-en">Genesis Era total</span></strong></td><td><strong>2,100,000 NEX</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+
+        <div class="callout reveal">
+          <span class="callout-icon" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M8.5 12l2.5 2.5L15.5 9"/></svg></span>
+          <p>
+            <span class="lang-th"><strong>หลักการแบ่งแบบเต็มเลขจำนวนเต็ม:</strong> การแบ่งทุกครั้งใช้หน่วย wei เลขจำนวนเต็ม เศษที่เหลือส่งเข้า ImpactTreasury สัญญา <span class="mono">NexusMining.blockReward</span> บน mainnet คำนวณ halving แบบตารางข้างบนพอดี รวมได้ 2,100,000 NEX เป๊ะ ไม่ mint เกินเพดาน</span>
+            <span class="lang-en"><strong>Integer-wei accounting:</strong> every split uses whole wei and routes dust to the ImpactTreasury. The deployed <span class="mono">NexusMining.blockReward</span> produces exactly the table above, summing to precisely 2,100,000 NEX, never over the cap.</span>
+          </p>
+        </div>
+      </section>
+
+      <!-- ================= 05 ARCHITECTURE ================= -->
+      <section class="section" id="architecture">
+        <span class="kicker">05 · <span class="lang-th">สถาปัตยกรรม</span><span class="lang-en">Architecture</span></span>
+        <h2>
+          <span class="lang-th">เชนเป็นแหล่งความจริง เครื่องผู้ใช้เป็นแหล่งความจำ</span>
+          <span class="lang-en">Chain as source of truth, device as source of memory</span>
+        </h2>
+        <p class="lead">
+          <span class="lang-th">ข้อมูลรางวัลและบล็อกพิสูจน์บน Polygon เท่านั้น ส่วนความจำส่วนตัวของผู้ใช้อยู่บนเครื่องผู้ใช้เท่านั้น สองฝั่งไม่เคยสลับบทบาทกัน</span>
+          <span class="lang-en">Rewards and proofs live only on Polygon; personal memory lives only on the user's device. The two never swap roles.</span>
+        </p>
+        <div class="arch reveal">
+          <div class="arch-grid">
+            <div class="arch-col">
+              <div class="arch-label"><span class="lang-th">มือถือ (Expo / React Native)</span><span class="lang-en">Mobile (Expo / React Native)</span></div>
+              <div class="arch-node primary">Nexus App<small><span class="lang-th">ขุด · แชท · Memory Book · เชื่อมกระเป๋าเงิน</span><span class="lang-en">mining · chat · Memory Book · wallet</span></small></div>
+              <div class="arch-node primary">On-device AI (.agix v3)<small><span class="lang-th">โมเดลเล็ก 6 ตัว รันในเครื่อง</span><span class="lang-en">six compact models, local inference</span></small></div>
+              <div class="arch-node">Memory Book<small>SQLite + SQLCipher · <span class="lang-th">ไม่ sync ขึ้น server</span><span class="lang-en">never synced to servers</span></small></div>
+            </div>
+            <div class="arch-col">
+              <div class="arch-label"><span class="lang-th">แบ็กเอนด์ (Node.js + Fastify)</span><span class="lang-en">Backend (Node.js + Fastify)</span></div>
+              <div class="arch-node blue">Quiz-chain node<small><span class="lang-th">ตารางบล็อก · Problem Bank · กฎเปิด/ปิดบล็อก</span><span class="lang-en">block scheduler · problem bank · open/close rules</span></small></div>
+              <div class="arch-node blue">On-chain coordinator<small>commitProblem · closeBlock · reveal<small></small></small></div>
+              <div class="arch-node">REST API<small><span class="lang-th">สถานะพร้อม/ไม่พร้อมตอบ แบบตรวจสอบได้</span><span class="lang-en">verifiable readiness gates for answering</span></small></div>
+            </div>
+            <div class="arch-col">
+              <div class="arch-label"><span class="lang-th">Polygon + ชั้นอ่านข้อมูล</span><span class="lang-en">Polygon + read layer</span></div>
+              <div class="arch-node teal">6 <span class="lang-th">สัญญา mainnet</span><span class="lang-en">mainnet contracts</span><small>NexToken · NexusMining · ImpactTreasury · TeamVesting · MilestoneAnchor · QuizQuestionSet</small></div>
+              <div class="arch-node teal">Indexer (viem)<small><span class="lang-th">อ่าน event จากเชน</span><span class="lang-en">reads chain events</span></small></div>
+              <div class="arch-node">nex32scan<small><span class="lang-th">block explorer EN/TH</span><span class="lang-en">EN/TH block explorer</span></small></div>
+            </div>
+          </div>
+          <div class="arch-flow" aria-hidden="true">
+            <span><i></i><span class="lang-th">คำตอบ + minerSalt</span><span class="lang-en">answers + minerSalt</span> → API</span>
+            <span><i></i>commit / close → Polygon</span>
+            <span><i></i>events → indexer → explorer</span>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card reveal">
+            <span class="card-tag blue">Memory Policy</span>
+            <h3><span class="lang-th">ความจำแบบหน้าต่างเลื่อน</span><span class="lang-en">Sliding-window memory</span></h3>
+            <p><span class="lang-th"><strong>Core Memory</strong> ไม่มีวันหมดอายุ เก็บตัวตนสำคัญของผู้ใช้ <strong>Rolling Memory</strong> มีอายุ 30 วันรายเรคอร์ด หน้าต่างเลื่อนทุกวัน ก่อนหมดอายุจะผ่าน Significance Classifier ถ้าสำคัญพอจะเลื่อนเป็น Core ก่อนลบ ผู้ใช้ pin/unpin/ลบเองได้ทุกเรคอร์ด</span><span class="lang-en"><strong>Core Memory</strong> never expires and holds the user's identity. <strong>Rolling Memory</strong> expires 30 days per record with a daily sliding window. Before deletion each record passes a Significance Classifier and is promoted to Core if significant enough. Users pin, unpin, or delete any record.</span></p>
+            <p class="small"><span class="lang-th">ข้อมูลความทรงจำทั้งหมดเก็บบนมือถือผู้ใช้เท่านั้น ห้าม sync ขึ้น server ทุกกรณี</span><span class="lang-en">All memory data stays on the user's phone and is never synced to any server.</span></p>
+          </div>
+          <div class="card reveal">
+            <span class="card-tag teal">Security</span>
+            <h3><span class="lang-th">ความปลอดภัยแบบชั้นซ้อนชั้น</span><span class="lang-en">Layered security</span></h3>
+            <p><span class="lang-th">สัญญาทุกตัวใช้ <span class="mono">Ownable2Step</span> + <span class="mono">Pausable</span> จุดที่เงินเคลื่อนใช้ <span class="mono">ReentrancyGuard</span> + pattern checks-effects-interactions โอน token ผ่าน SafeERC20 ฝั่งแอปเก็บความลับใน SecureStore และ validate ที่อยู่กระเป๋าเงินแบบ EIP-55 ก่อนบันทึก</span><span class="lang-en">Every contract uses <span class="mono">Ownable2Step</span> and <span class="mono">Pausable</span>; value-moving paths add <span class="mono">ReentrancyGuard</span> with checks-effects-interactions; token transfers use SafeERC20. The app stores secrets in SecureStore and validates wallet addresses with EIP-55 checksums before saving.</span></p>
+            <p class="small"><span class="lang-th">กุญแจ owner ของระบบไม่ถูกเขียนลง repo หรือ log และการ deploy ใด ๆ ต้องผ่านการอนุมัติจากเจ้าของโปรเจกต์</span><span class="lang-en">Owner keys never enter the repo or logs, and any deployment requires the project owner's approval.</span></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 06 AI ================= -->
+      <section class="section" id="ai">
+        <span class="kicker">06 · <span class="lang-th">AI ของแอป</span><span class="lang-en">App AI</span></span>
+        <h2>
+          <span class="lang-th">โมเดลเล็กบนเครื่องเป็นตัวหลัก AI ใหญ่เป็นตัวเลือก</span>
+          <span class="lang-en">Small on-device models first, big external AI optional</span>
+        </h2>
+        <p class="lead">
+          <span class="lang-th">ค่าเริ่มต้นของแอปคือโมเดลขนาดเล็กที่รันในมือถือผู้ใช้ (ไฟล์ .agix v3) ไม่ต้องพึ่งเน็ตและไม่ส่งข้อมูลออก ผู้ใช้ที่ต้องการคำตอบจาก AI ตัวใหญ่ (เช่น Gemini) เปิดใช้ได้ด้วยตัวเอง พร้อมกติกาความน่าเชื่อถือที่ชัดเจน</span>
+          <span class="lang-en">The app defaults to compact models running on the user's phone (.agix v3 files) with no network dependency. Users who want a bigger external AI (e.g. Gemini) can enable it themselves under a clear trust rule.</span>
+        </p>
+        <div class="model-grid">
+          <div class="model reveal"><div class="model-size">0.6B · thinking</div><div class="model-name">Qwen 3 0.6B</div><p><span class="lang-th">รุ่นจิ๋วสายคิด รองรับ Thai + reasoning</span><span class="lang-en">Tiny reasoning-capable model with good Thai support.</span></p><span class="badge-soon">.agix · <span class="lang-th">กำลังเปิดตัว</span><span class="lang-en">rolling out</span></span></div>
+          <div class="model reveal"><div class="model-size">1.7B · thinking</div><div class="model-name">Qwen 3 1.7B</div><p><span class="lang-th">สมดุลขนาดกับความฉลาดสำหรับงานทั่วไป</span><span class="lang-en">Balanced size-to-capability for general tasks.</span></p><span class="badge-soon">.agix · <span class="lang-th">กำลังเปิดตัว</span><span class="lang-en">rolling out</span></span></div>
+          <div class="model reveal"><div class="model-size">1B · fast</div><div class="model-name">Gemma 3 1B</div><p><span class="lang-th">จาก Google เบาและตอบไว</span><span class="lang-en">Lightweight and quick to respond, from Google.</span></p><span class="badge-soon">.agix · <span class="lang-th">กำลังเปิดตัว</span><span class="lang-en">rolling out</span></span></div>
+          <div class="model reveal"><div class="model-size">1B · tools</div><div class="model-name">Llama 3.2 1B</div><p><span class="lang-th">เสถียรสำหรับงานสรุปและสั่งงาน (tool calling)</span><span class="lang-en">Stable for summarization and instruction/tool use.</span></p><span class="badge-soon">.agix · <span class="lang-th">กำลังเปิดตัว</span><span class="lang-en">rolling out</span></span></div>
+          <div class="model reveal"><div class="model-size">1.7B · dense</div><div class="model-name">SmolLM2 1.7B</div><p><span class="lang-th">เทรนมาแน่น คุ้มต่อขนาด</span><span class="lang-en">Densely trained, strong for its size.</span></p><span class="badge-soon">.agix · <span class="lang-th">กำลังเปิดตัว</span><span class="lang-en">rolling out</span></span></div>
+          <div class="model reveal"><div class="model-size">1.5B · math</div><div class="model-name">DeepSeek-R1-Distill-Qwen-1.5B</div><p><span class="lang-th">สายวิเคราะห์ คณิตศาสตร์ และโค้ด</span><span class="lang-en">Analytical, math, and coding focus.</span></p><span class="badge-soon">.agix · <span class="lang-th">กำลังเปิดตัว</span><span class="lang-en">rolling out</span></span></div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card reveal">
+            <span class="card-tag">External AI</span>
+            <h3><span class="lang-th">โหมด AI ภายนอก กับกติกาความน่าเชื่อถือ</span><span class="lang-en">External AI mode and its trust rule</span></h3>
+            <p><span class="lang-th">ผู้ใช้ขอสิทธิ์เข้าถึง provider ได้เอง และกรอก API key ของตัวเอง (เก็บใน SecureStore ของเครื่อง ไม่ถูก log) เมื่อใช้คำตอบจาก AI ภายนอก เช่น Gemini คำตอบนั้นไม่ผ่านการตรวจบนเครื่อง จึงมีน้ำหนักรางวัลน้อยกว่า</span><span class="lang-en">Users grant provider access themselves and supply their own API key (stored in the device's SecureStore, never logged). Because external answers such as Gemini's are not verified on-device, they carry lower reward weight.</span></p>
+            <p class="small"><span class="lang-th">ข้อเสนอปัจจุบัน: คำตอบจาก AI ภายนอกมีสิทธิ์เฉพาะ pool ร่วม 60% แบ่งเท่ากัน ไม่ได้รับส่วนผู้ชนะ 40% — กฎนี้อยู่ระหว่างออกแบบและยังไม่ถูกบังคับโดยสัญญาที่ deploy แล้ว</span><span class="lang-en">Current proposal: external AI answers qualify only for the shared 60% pool split equally, never the 40% winner share — this rule is in design and not yet enforced by the deployed contract.</span></p>
+          </div>
+          <div class="card reveal">
+            <span class="card-tag blue">Hugging Face</span>
+            <h3><span class="lang-th">เปิดกว้างและตรวจสอบได้</span><span class="lang-en">Open and verifiable</span></h3>
+            <p><span class="lang-th">โมเดล .agix ทุกตัวมี manifest บอกขนาดและลายนิ้วมือ SHA-256 และถูกเผยแพร่ต่อสาธารณะบน Hugging Face เพื่อให้ใครก็ตรวจซ้ำได้ว่าไฟล์ในแอปตรงกับต้นฉบับ</span><span class="lang-en">Each .agix file ships with a manifest recording size and SHA-256 fingerprint, published publicly on Hugging Face so anyone can verify the in-app file matches the source.</span></p>
+            <p class="small"><span class="lang-th">ลิงก์รายการโมเดลจะอัปเดตที่หัวข้อ Resources เมื่อการเผยแพร่ชุดแรกเสร็จ</span><span class="lang-en">Model links will be added to the Resources section once the first set is published.</span></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 07 CONTRACTS ================= -->
+      <section class="section" id="contracts">
+        <span class="kicker">07 · <span class="lang-th">สัญญาบน mainnet</span><span class="lang-en">Mainnet contracts</span></span>
+        <h2>
+          <span class="lang-th">สัญญา 6 ตัว ใช้งานจริงบน Polygon PoS</span>
+          <span class="lang-en">Six contracts live on Polygon PoS</span>
+        </h2>
+        <p class="lead">
+          <span class="lang-th">ทั้งหมด deploy และยืนยันบนเชนเมื่อ 27 ธันวาคม 2026 (bytecode และ transaction receipts ตรวจสอบแล้ว) ทุกที่อยู่ด้านล่างคือที่อยู่จริงบน mainnet chainId 137</span>
+          <span class="lang-en">All deployed and verified on-chain on December 27, 2026 (bytecode and transaction receipts checked). Every address below is a live Polygon mainnet (chainId 137) address.</span>
+        </p>
+        <div class="table-wrap reveal">
+          <div class="table-scroll">
+            <table>
+              <thead><tr><th><span class="lang-th">สัญญา</span><span class="lang-en">Contract</span></th><th><span class="lang-th">บทบาท</span><span class="lang-en">Role</span></th><th><span class="lang-th">ที่อยู่บน Polygonscan</span><span class="lang-en">Address on Polygonscan</span></th></tr></thead>
+              <tbody>
+                <tr><td class="name">NexToken</td><td><span class="lang-th">ERC-20 เพดาน 21M NEX สิทธิ์ mint อยู่ที่ระบบขุด หยุดชั่วคราวได้</span><span class="lang-en">ERC-20 capped at 21M NEX; minting reserved for the mining system; pausable</span></td><td class="addr-cell"><div class="addr-line"><span class="addr">0x7c2B3aff030c9BFAA35Df44a85e7849AfD27e6Bc</span><button class="copy-btn" type="button" data-copy="0x7c2B3aff030c9BFAA35Df44a85e7849AfD27e6Bc" aria-label="Copy address"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 5.5v-2a1 1 0 0 0-1-1h-6a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2"/></svg></button></div><a class="tx-link" href="https://polygonscan.com/address/0x7c2B3aff030c9BFAA35Df44a85e7849AfD27e6Bc" target="_blank" rel="noopener">Polygonscan ↗</a></td></tr>
+                <tr><td class="name">NexusMining</td><td><span class="lang-th">หัวใจการขุด: commit/reveal, ปิดบล็อก, แบ่งรางวัล 10/40/60, claim แบบ pull</span><span class="lang-en">The mining core: commit/reveal, block close, 10/40/60 split, pull-based claim</span></td><td class="addr-cell"><div class="addr-line"><span class="addr">0xb4758fD9f29B63Ce3371cE961ACfEd48C5d2D7A2</span><button class="copy-btn" type="button" data-copy="0xb4758fD9f29B63Ce3371cE961ACfEd48C5d2D7A2" aria-label="Copy address"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 5.5v-2a1 1 0 0 0-1-1h-6a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2"/></svg></button></div><a class="tx-link" href="https://polygonscan.com/address/0xb4758fD9f29B63Ce3371cE961ACfEd48C5d2D7A2" target="_blank" rel="noopener">Polygonscan ↗</a></td></tr>
+                <tr><td class="name">ImpactTreasury</td><td><span class="lang-th">ทุนสาธารณะ 10% ต่อบล็อก พร้อมระบบ proposal 30 วันและโหวตบนเชน</span><span class="lang-en">Receives 10% of every block; 30-day proposals with on-chain votes</span></td><td class="addr-cell"><div class="addr-line"><span class="addr">0xc9b1c153C5d0eA092358594a475e60b4E031F4cc</span><button class="copy-btn" type="button" data-copy="0xc9b1c153C5d0eA092358594a475e60b4E031F4cc" aria-label="Copy address"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 5.5v-2a1 1 0 0 0-1-1h-6a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2"/></svg></button></div><a class="tx-link" href="https://polygonscan.com/address/0xc9b1c153C5d0eA092358594a475e60b4E031F4cc" target="_blank" rel="noopener">Polygonscan ↗</a></td></tr>
+                <tr><td class="name">TeamVesting</td><td><span class="lang-th">ส่วนแบ่งทีม 20% ปลดล็อกไตรมาละเท่ากัน 13 งวด</span><span class="lang-en">Holds the 20% team share, unlocked in 13 equal quarterly installments</span></td><td class="addr-cell"><div class="addr-line"><span class="addr">0xeAE64047Bb5BBFF41bd6e93b985a60975BD22f62</span><button class="copy-btn" type="button" data-copy="0xeAE64047Bb5BBFF41bd6e93b985a60975BD22f62" aria-label="Copy address"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 5.5v-2a1 1 0 0 0-1-1h-6a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2"/></svg></button></div><a class="tx-link" href="https://polygonscan.com/address/0xeAE64047Bb5BBFF41bd6e93b985a60975BD22f62" target="_blank" rel="noopener">Polygonscan ↗</a></td></tr>
+                <tr><td class="name">MilestoneAnchor</td><td><span class="lang-th">ผูก hash เป้าหมายของ quiz-chain ทุก 1,000 บล็อกลงเชน</span><span class="lang-en">Anchors quiz-chain milestone hashes every 1,000 blocks</span></td><td class="addr-cell"><div class="addr-line"><span class="addr">0xFf04387C20F6130DE98E248367E4Ce35C087bd0E</span><button class="copy-btn" type="button" data-copy="0xFf04387C20F6130DE98E248367E4Ce35C087bd0E" aria-label="Copy address"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 5.5v-2a1 1 0 0 0-1-1h-6a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2"/></svg></button></div><a class="tx-link" href="https://polygonscan.com/address/0xFf04387C20F6130DE98E248367E4Ce35C087bd0E" target="_blank" rel="noopener">Polygonscan ↗</a></td></tr>
+                <tr><td class="name">QuizQuestionSet</td><td><span class="lang-th">คลังโจทย์สองภาษา พร้อม commitment ของเฉลยแบบมี salt</span><span class="lang-en">Bilingual question bank with salted answer commitments</span></td><td class="addr-cell"><div class="addr-line"><span class="addr">0xDcdb5e02A7F07979FAF966597252396bAD63E260</span><button class="copy-btn" type="button" data-copy="0xDcdb5e02A7F07979FAF966597252396bAD63E260" aria-label="Copy address"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 5.5v-2a1 1 0 0 0-1-1h-6a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2"/></svg></button></div><a class="tx-link" href="https://polygonscan.com/address/0xDcdb5e02A7F07979FAF966597252396bAD63E260" target="_blank" rel="noopener">Polygonscan ↗</a></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <p class="small" style="margin-top:12px">
+          <span class="lang-th">Deployer: <span class="mono">0x74CD6E9a955fD2339F4e746B083a9e7D6845E7a4</span> · ทั้งหมดตรวจสอบจาก bytecode และ receipts บนเชน (ยังไม่รวมการ verify source บน Polygonscan)</span>
+          <span class="lang-en">Deployer: <span class="mono">0x74CD6E9a955fD2339F4e746B083a9e7D6845E7a4</span> · All checked via on-chain bytecode and receipts (source verification on Polygonscan not yet included).</span>
+        </p>
+      </section>
+
+      <!-- ================= 08 ROADMAP ================= -->
+      <section class="section" id="roadmap">
+        <span class="kicker">08 · <span class="lang-th">แผนงาน</span><span class="lang-en">Roadmap</span></span>
+        <h2>
+          <span class="lang-th">จากรอบทดสอบ สู่ระบบเปิดจริง</span>
+          <span class="lang-en">From test round to open production</span>
+        </h2>
+        <p class="lead">
+          <span class="lang-th">สถานะ ณ 29 ธันวาคม 2026 ลำดับขั้นนี้เป็นแผนงาน ไม่ใช่คำสัญญาเชิงผลลัพธ์ทางการเงิน</span>
+          <span class="lang-en">Status as of December 29, 2026. This is a work plan, not a promise of financial outcomes.</span>
+        </p>
+        <div class="roadmap">
+          <div class="rm-item done reveal">
+            <span class="rm-status"><span class="lang-th">เสร็จแล้ว</span><span class="lang-en">Done</span></span>
+            <div class="rm-card">
+              <h3><span class="lang-th">รากฐานและสัญญา mainnet</span><span class="lang-en">Foundations and mainnet contracts</span></h3>
+              <p><span class="lang-th">แอปมือถือ, explorer nex32scan, ชุดทดสอบ 346+ เคส, และการ deploy สัญญาทั้ง 6 ขึ้น Polygon mainnet เมื่อ 27 ธ.ค. 2026 ตรวจสอบบนเชนครบ</span><span class="lang-en">Mobile app, the nex32scan explorer, a 346+ case test suite, and the deployment of all six contracts to Polygon mainnet on Dec 27, 2026, verified on-chain.</span></p>
+              <div class="rm-tags"><span>Expo app</span><span>nex32scan</span><span>6 contracts</span><span>test suite</span></div>
+            </div>
+          </div>
+          <div class="rm-item done reveal">
+            <span class="rm-status"><span class="lang-th">เสร็จแล้ว</span><span class="lang-en">Done</span></span>
+            <div class="rm-card">
+              <h3><span class="lang-th">ต่อระบบขุดเข้าสู่เชนจริง</span><span class="lang-en">Chain-connected mining</span></h3>
+              <p><span class="lang-th">แบ็กเอนด์ commit/close บน NexusMining จริง, commit บล็อก #1 สำเร็จบน Polygon, แอปฝั่งมือถือส่ง minerSalt และเก็บ reveal อย่างปลอดภัย (APK r9)</span><span class="lang-en">Backend commits and closes against the real NexusMining contract, block #1's commit landed on Polygon, and the mobile app (APK r9) sends minerSalt and stores reveals securely.</span></p>
+              <div class="rm-tags"><span>commitProblem</span><span>closeBlock</span><span>minerSalt</span><span>APK r9</span></div>
+            </div>
+          </div>
+          <div class="rm-item now reveal">
+            <span class="rm-status"><span class="lang-th">กำลังทำ</span><span class="lang-en">In progress</span></span>
+            <div class="rm-card">
+              <h3><span class="lang-th">รอบทดสอบ mainnet ฉบับ 5 นาที</span><span class="lang-en">5-minute mainnet test round</span></h3>
+              <p><span class="lang-th">โหนดทดสอบรันจริงด้วยบล็อก 5 นาที กำลังเชิญผู้ทดสอบกลุ่มเล็กตอบด้วยกระเป๋าเงินจริงเพื่อพิสูจน์การปิดบล็อกและการจ่าย NEX ครบวงจร พร้อมเปิดตัวโมเดล .agix บน Hugging Face และระบบ consent ของ AI ภายนอก</span><span class="lang-en">A live test node runs 5-minute blocks while a small group of testers answers with real wallets to prove block closing and NEX payouts end-to-end. In parallel, .agix models are being published to Hugging Face and external-AI consent is being added.</span></p>
+              <div class="rm-tags"><span><span class="lang-th">ผู้ทดสอบจริง</span><span class="lang-en">real testers</span></span><span>payout proof</span><span>.agix → Hugging Face</span><span>consent UI</span></div>
+            </div>
+          </div>
+          <div class="rm-item reveal">
+            <span class="rm-status"><span class="lang-th">วางแผนไว้</span><span class="lang-en">Planned</span></span>
+            <div class="rm-card">
+              <h3><span class="lang-th">ตรวจช่องโหว่และตัดสินใจกฎสุดท้าย</span><span class="lang-en">Security review and final rules</span></h3>
+              <p><span class="lang-th">ทบทวนช่องโหว่กับทีม, สรุปกฎ fallback เมื่อไม่มีใครตอบถูก, ตัดสินใจข้อเสนอค่าธรรมเนียมระดับ ~20% และกฎส่วนแบ่ง AI ภายนอก, สลับกุญแจตามมาตรฐาน และจัด audit อิสระก่อนเปิดรอบจริง</span><span class="lang-en">A team-wide vulnerability review, decisions on the no-correct-answer fallback, the proposed ~20% protocol fee, and the external-AI pool rule, plus key rotation and an independent audit before the production round.</span></p>
+              <div class="rm-tags"><span>vulnerability review</span><span>payout fallback</span><span>fee proposal</span><span>audit</span></div>
+            </div>
+          </div>
+          <div class="rm-item reveal">
+            <span class="rm-status"><span class="lang-th">วางแผนไว้</span><span class="lang-en">Planned</span></span>
+            <div class="rm-card">
+              <h3><span class="lang-th">เปิดรอบจริงและเติบโตชุมชน</span><span class="lang-en">Production round and community growth</span></h3>
+              <p><span class="lang-th">เปิดรอบขุดสาธารณะด้วยกฎที่ตกลงแล้ว, คอนเทนต์และคลิปสื่อสาร, ขยาย indexer/explorer, เปิด governance ของ Impact Treasury และการขายสาธารณะตามสัดส่วนที่ล็อกไว้ (อยู่ภายใต้งานกฎหมาย/ความปลอดภัยก่อน)</span><span class="lang-en">Opening the public mining round under agreed rules, launch content and clips, indexer and explorer expansion, ImpactTreasury governance, and the public sale per the locked allocation (subject to legal and security work first).</span></p>
+              <div class="rm-tags"><span><span class="lang-th">รอบสาธารณะ</span><span class="lang-en">public round</span></span><span>content & clips</span><span>governance</span><span>public sale*</span></div>
+            </div>
+          </div>
+        </div>
+        <p class="small" style="margin-top:14px">* <span class="lang-th">การขายสาธารณะยังไม่เริ่ม และจะไม่เริ่มก่อนผ่านงาน audit และข้อกำหนดด้านกฎหมาย</span><span class="lang-en">The public sale has not started and will not start before audit and legal requirements are met.</span></p>
+      </section>
+
+      <!-- ================= 09 RISKS ================= -->
+      <section class="section" id="risks">
+        <span class="kicker">09 · <span class="lang-th">ความเสี่ยงและความโปร่งใส</span><span class="lang-en">Risks & transparency</span></span>
+        <h2>
+          <span class="lang-th">พูดตรง ๆ ตามสภาพจริง</span>
+          <span class="lang-en">Said plainly, as things stand</span>
+        </h2>
+        <p class="lead">
+          <span class="lang-th">เราเลือกบอกข้อจำกัดตัวเองก่อนที่ใครจะต้องค้นพบเอง ทุกข้อด้านล่างเป็นความจริง ณ วันที่เผยแพร่เอกสารนี้</span>
+          <span class="lang-en">We would rather state our own limitations than have anyone discover them. Everything below is true as of this document's publication.</span>
+        </p>
+        <div class="risk-grid">
+          <div class="risk reveal"><span class="risk-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3 22 20H2L12 3Z"/><path d="M12 10v5m0 3h.01"/></svg></span><div><h4><span class="lang-th">ยังไม่ผ่าน audit ภายนอก</span><span class="lang-en">No external audit yet</span></h4><p><span class="lang-th">สัญญาถูกทดสอบด้วยชุดทดสอบภายในและตรวจบนเชนแล้ว แต่ audit อิสระยังไม่เกิด รอบทดสอบปัจจุบันจึงเป็นระบบรุ่นทดลอง</span><span class="lang-en">The contracts pass an internal test suite and were verified on-chain, but an independent audit has not happened. The current round is an experimental system.</span></p></div></div>
+          <div class="risk reveal"><span class="risk-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><h4><span class="lang-th">กฎรางวัลบางส่วนยังรอตัดสินใจ</span><span class="lang-en">Some reward rules await decisions</span></h4><p><span class="lang-th">Fallback เมื่อไม่มีใครตอบถูก, ข้อเสนอค่าธรรมเนียม ~20% และกฎ AI ภายนอก ยังไม่ถูกบังคับในสัญญาปัจจุบัน อาจเปลี่ยนหลังรอบทดสอบ</span><span class="lang-en">The no-correct-answer fallback, the proposed ~20% fee, and the external-AI rule are not enforced by today's contract and may change after the test round.</span></p></div></div>
+          <div class="risk reveal"><span class="risk-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg></span><div><h4><span class="lang-th">รอบทดสอบใช้ gas จริง</span><span class="lang-en">The test round uses real gas</span></h4><p><span class="lang-th">การ commit และปิดบล็อกเกิดบน Polygon mainnet จริง ค่า gas ในรอบทดสอบอุดหนุนโดยเจ้าของโปรเจกต์ ไม่มีการเรียกเก็บจากผู้ทดสอบ</span><span class="lang-en">Commits and block closes run on real Polygon mainnet; test-round gas is funded by the project owner, never charged to testers.</span></p></div></div>
+          <div class="risk reveal"><span class="risk-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M5.5 5.5l13 13"/></svg></span><div><h4><span class="lang-th">ไม่ใช่คำแนะนำการลงทุน</span><span class="lang-en">Not investment advice</span></h4><p><span class="lang-th">เอกสารนี้อธิบายเทคโนโลยีและแผนงาน ไม่ใช่การชวนซื้อขาย ไม่มีการขายเหรียญบนหน้านี้ และไม่มีการรับประกันผลตอบแทนใด ๆ</span><span class="lang-en">This document describes technology and plans. It is not a solicitation, nothing is sold on this page, and no returns are promised.</span></p></div></div>
+        </div>
+      </section>
+
+      <!-- ================= 10 RESOURCES ================= -->
+      <section class="section" id="resources">
+        <span class="kicker">10 · <span class="lang-th">เอกสารและลิงก์</span><span class="lang-en">Resources</span></span>
+        <h2>
+          <span class="lang-th">ตรวจสอบด้วยตัวเองได้ทุกจุด</span><span class="lang-en">Verify everything yourself</span>
+        </h2>
+        <p class="lead">
+          <span class="lang-th">ทุกอย่างที่อ้างในเอกสารนี้มีหลักฐานที่เปิดดูได้ ไม่มีข้อมูลปิด</span>
+          <span class="lang-en">Every claim in this paper points to something you can open. Nothing here is behind closed doors.</span>
+        </p>
+        <div class="resources">
+          <a class="resource reveal" href="https://github.com/pp0910619247-netizen/NexusArchitect32" target="_blank" rel="noopener"><span class="r-icon" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg></span><span><b>GitHub · NexusArchitect32</b><small><span class="lang-th">ซอร์สโค้ด สัญญา และเอกสารทั้งหมด</span><span class="lang-en">Source code, contracts, and all documentation</span></small></span><span class="r-arrow" aria-hidden="true">↗</span></a>
+          <a class="resource reveal" href="https://nex32scan.vercel.app" target="_blank" rel="noopener"><span class="r-icon" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/></svg></span><span><b>nex32scan</b><small><span class="lang-th">block explorer สองภาษา EN/TH</span><span class="lang-en">Bilingual EN/TH block explorer</span></small></span><span class="r-arrow" aria-hidden="true">↗</span></a>
+          <a class="resource reveal" href="https://polygonscan.com/address/0xb4758fD9f29B63Ce3371cE961ACfEd48C5d2D7A2" target="_blank" rel="noopener"><span class="r-icon" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 2.5 20.5 7v10L12 21.5 3.5 17V7L12 2.5Z"/><path d="M12 7v10" opacity=".7"/></svg></span><span><b>Polygonscan · NexusMining</b><small><span class="lang-th">ดูสัญญาขุดและธุรกรรมจริงบนเชน</span><span class="lang-en">Inspect the mining contract and its live transactions</span></small></span><span class="r-arrow" aria-hidden="true">↗</span></a>
+          <a class="resource reveal" href="https://huggingface.co/yuri1921" target="_blank" rel="noopener"><span class="r-icon" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><circle cx="9" cy="10" r="1" fill="currentColor"/><circle cx="15" cy="10" r="1" fill="currentColor"/><path d="M8.5 15c1 1.2 2.2 1.8 3.5 1.8s2.5-.6 3.5-1.8"/></svg></span><span><b>Hugging Face · yuri1921</b><small><span class="lang-th">ไฟล์โมเดล .agix + manifest ตรวจสอบได้</span><span class="lang-en">.agix model files with verifiable manifests</span></small></span><span class="r-arrow" aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <div class="footer-brand">
+          <img class="brand-mark" src="assets/logo.svg" alt="" width="30" height="30">
+          <b>Nexus Architect <span style="color:var(--gold-2)">(NEX)</span></b>
+        </div>
+        <p>
+          <span class="lang-th">White Paper v1.1 · Mainnet Test Edition · อัปเดต 29 ธันวาคม 2026 · เอกสารเทคนิคเพื่อการตรวจสอบ ไม่ใช่คำแนะนำการลงทุน ไม่มีการขายโทเค็นบนหน้านี้</span>
+          <span class="lang-en">White Paper v1.1 · Mainnet Test Edition · Updated December 29, 2026 · A technical document for review; not investment advice, and no tokens are sold on this page.</span>
+        </p>
+        <p>
+          <span class="lang-th">ตัวเลข tokenomics ล็อกในสัญญาและโค้ด การเปลี่ยนแปลงต้องผ่าน ADR + tests สถานะระบบอ้างอิงข้อมูลบนเชน ณ วันที่ระบุ</span>
+          <span class="lang-en">Tokenomics figures are locked in contracts and code; changes require an ADR plus tests. System status reflects on-chain data as of the stated date.</span>
+        </p>
+      </div>
+      <div class="footer-links">
+        <a href="#overview"><span class="lang-th">ภาพรวม</span><span class="lang-en">Overview</span></a>
+        <a href="#tokenomics">Tokenomics</a>
+        <a href="#contracts"><span class="lang-th">สัญญา</span><span class="lang-en">Contracts</span></a>
+        <a href="#roadmap"><span class="lang-th">แผนงาน</span><span class="lang-en">Roadmap</span></a>
+        <a href="https://github.com/pp0910619247-netizen/NexusArchitect32" target="_blank" rel="noopener">GitHub</a>
+      </div>
+      <div class="footer-legal">
+        <span>© 2026 Nexus Architect. <span class="lang-th">เอกสารสาธารณะ</span><span class="lang-en">Public documentation.</span></span>
+        <span>Polygon PoS · Chain ID 137</span>
+      </div>
+    </div>
+  </footer>
+
+  <button type="button" id="to-top" aria-label="Back to top">
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 13V3m0 0L4 7m4-4 4 4"/></svg>
+  </button>
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
