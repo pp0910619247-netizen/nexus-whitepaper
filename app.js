@@ -27,6 +27,7 @@
   setLang(stored === 'en' ? 'en' : 'th', false);
   if (btnTh) btnTh.addEventListener('click', function () { setLang('th', true); });
   if (btnEn) btnEn.addEventListener('click', function () { setLang('en', true); });
+  window.__nexusSetLang = function (lang) { setLang(lang, false); };
 
   /* ---------- Toast ---------- */
   var toast = document.getElementById('toast');
